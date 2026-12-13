@@ -1,0 +1,37 @@
+<mujoco model="yangon_drone_sim">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <visual>
+    <quality shadowsize="4096"/>
+    <map znear="0.05" zfar="20000"/>
+  </visual>
+
+  <asset>
+    <texture name="yangon_map_tex" type="2d" file="yangon_sim_square.png"/>
+    <material name="yangon_map_mat" texture="yangon_map_tex"
+              texrepeat="1 1" texuniform="false"
+              reflectance="0.0" specular="0.05" shininess="0.05"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2000" dir="0 0 -1" directional="true" diffuse="0.95 0.95 0.95"/>
+
+    <!-- Square side = 6186.995 m (half-size = 3093.4975 m) -->
+    <!-- Old square center (16.835360, 96.165932) relative to new origin (16.851904, 96.183083) -->
+    <geom name="yangon_ground" type="plane"
+          pos="-1827.89 -1830.87 0" size="3093.4975 3093.4975 0.1"
+          material="yangon_map_mat"/>
+
+    <!-- Origin (16.851904, 96.183083) reference marker on ground -->
+    <site name="origin_marker" pos="0 0 0.2" size="12 12 0.2" rgba="1 0.2 0.2 0.8"/>
+
+    <!-- Drone body referenced by run_yangon_sim_with_wp.py -->
+    <body name="test_drone" pos="0 0 140">
+      <freejoint name="drone_root"/>
+      <inertial pos="0 0 0" mass="1.5" diaginertia="0.02 0.02 0.04"/>
+      <geom name="drone_hull" type="box" size="0.45 0.45 0.1" rgba="0.02 0.99 0.52 1"/>
+    </body>
+  </worldbody>
+</mujoco>
